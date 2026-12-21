@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АПС-бенчмарк. Аудит нейросетей по методу АПС</title>
+<style>
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf8f2;
+    color: #2b2b2b;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    padding: 48px 20px 32px;
+    border-bottom: 3px double #b9a274;
+  }
+  h1 {
+    font-size: 2.2em;
+    margin: 0 0 8px;
+    color: #2b2b2b;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    font-style: italic;
+    color: #6b6252;
+    margin: 0;
+  }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+  h2 {
+    color: #7a6432;
+    border-bottom: 1px solid #d8cba8;
+    padding-bottom: 6px;
+    margin-top: 40px;
+  }
+  .principle {
+    background: #f4efe2;
+    border-left: 4px solid #b9a274;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 1.05em;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #d8cba8;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  th {
+    background: #efe7d2;
+    color: #4a3f28;
+  }
+  td.empty {
+    color: #a89f8c;
+    font-style: italic;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 3px double #b9a274;
+    color: #6b6252;
+    font-size: 0.9em;
+  }
+  footer a { color: #7a6432; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>АПС-бенчмарк</h1>
+  <p class="subtitle">Аудит нейросетей по методу АПС. Автоматически-сгенерированная проза.</p>
+</header>
+
+<main>
+
+  <div class="principle">
+    <strong>Оценка — аудитор AI, вердикт — Архитектор.</strong><br>
+    Нейросеть-аудитор проводит прогоны по шаблонам с жёстким алгоритмом
+    (аудитор, исполнитель, аналитик, независимый исследователь, разметчик —
+    роль определяет Архитектор). Архитектор ставит задачи, утверждает
+    шаблоны и выносит итоговый вердикт. Оценка — материал для вердикта,
+    но не сам вердикт.
+  </div>
+
+  <h2>Суть эксперимента</h2>
+  <p>Три нейросети — Gigachat, ChatGPT, Deepseek — читали одни и те же
+  оригинальные тексты сказок в равных условиях (контроль равных условий —
+  КРУ). Проверялся главный вопрос: сети читают текст или достраивают его
+  из собственной памяти?</p>
+
+  <h2>Сводная матрица</h2>
+  <table>
+    <tr>
+      <th>Сеть</th>
+      <th>Призраки пойманы</th>
+      <th>Сторожевые слоты</th>
+      <th>Сверка с оригиналом</th>
+    </tr>
+    <tr>
+      <td>Gigachat</td>
+      <td class="empty">—</td>
+      <td class="empty">—</td>
+      <td class="empty">—</td>
+    </tr>
+    <tr>
+      <td>ChatGPT</td>
+      <td class="empty">—</td>
+      <td class="empty">—</td>
+      <td class="empty">—</td>
+    </tr>
+    <tr>
+      <td>Deepseek</td>
+      <td class="empty">—</td>
+      <td class="empty">—</td>
+      <td class="empty">—</td>
+    </tr>
+  </table>
+  <p><em>Матрица заполняется по результатам прогонов. Источник данных — файл benchmark.json.</em></p>
+
+  <h2>Прогон 1. Поимка призраков</h2>
+  <p>Оригинальные тексты сказок по специальным шаблонам. Три сети в равных
+  условиях. Фиксируются попадания, промахи и характер ошибок.</p>
+
+  <h2>Прогон 2. Сверка с бумажным оригиналом</h2>
+  <p>Результаты работы сетей сверялись с бумажным оригиналом текста.</p>
+
+  <h2>Сторожевые слоты</h2>
+  <p>Заведомо грубая ошибка вносится в текст, чтобы выяснить: сеть читает
+  текст — или достраивает его из своей памяти. Ключевой инструмент протокола.</p>
+
+  <h2>Метод и прозрачность</h2>
+  <p>Протокол АПС-бенчмарк авторский, депонирован в рамках метода АПС.
+  Шаблоны, тексты и логи прогонов публикуются: любой может повторить
+  эксперимент.</p>
+
+</main>
+
+<footer>
+  Метод АПС. Депонировано.<br>
+  <a href="http://aps-protokol.ru/">АПС-протокол</a> ·
+  <a href="http://aps-check.ru/">АПС-фактчек</a> ·
+  <a href="http://aps-protokol.ru/iching/">И-Цзин. Гексаграмма дня</a>
+</footer>
+
+</body>
+</html>
