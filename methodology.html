@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АПС-бенчмарк. Методология (КРУ)</title>
+<style>
+
+  body {
+    background: #f5f0e6;
+    color: #2b2b2b;
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+    line-height: 1.55;
+  }
+  h1 { font-size: 1.9em; margin-bottom: 4px; }
+  h2 {
+    border-bottom: 1px solid #c9bda6;
+    padding-bottom: 6px;
+    margin-top: 40px;
+  }
+  h1 a, a { color: #7a4a1e; }
+  .subtitle { color: #6b5d4a; font-style: italic; margin-top: 0; }
+  .frozen {
+    border-left: 4px solid #b03a2e;
+    background: #fdf3e7;
+    padding: 10px 14px;
+    margin: 18px 0;
+  }
+  .note {
+    border-left: 4px solid #8a7a3a;
+    background: #f8f3dd;
+    padding: 10px 14px;
+    margin: 18px 0;
+  }
+  pre {
+    background: #fbf7ee;
+    border: 1px solid #ddd0b8;
+    padding: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.95em;
+    line-height: 1.5;
+  }
+  code { background: #fbf7ee; border: 1px solid #ddd0b8; padding: 1px 5px; }
+  .locator { color: #6b5d4a; font-style: italic; }
+  .footnotes {
+    background: #f3ecd9;
+    border-left: 3px solid #c9bda6;
+    padding: 8px 14px;
+    font-size: 0.92em;
+    margin: 12px 0;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85em;
+  }
+  th, td {
+    border: 1px solid #c9bda6;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  th { background: #ece2cc; font-family: Georgia, serif; }
+  td.hash { word-break: break-all; }
+  footer {
+    margin-top: 50px;
+    padding-top: 14px;
+    border-top: 1px solid #c9bda6;
+    color: #6b5d4a;
+    font-size: 0.9em;
+  }
+  .pagenote { color: #8a8273; font-size: 0.9em; }
+  dt { font-weight: bold; margin-top: 14px; }
+  dd { margin-left: 0; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<h1>АПС-бенчмарк</h1>
+<p class="subtitle">Аудит нейросетей по методу АПС. Автоматически-сгенерированная проза.</p>
+
+<p style="font-size:0.9em">
+  <a href="index.html">Главная</a> ·
+  <a href="methodology.html">Методология (КРУ)</a> ·
+  <a href="glossary.html">Глоссарий</a> ·
+  <a href="taxonomy.html">Таксономия дефектов</a> ·
+  <a href="kanon-vkz-23.html">Канон № 23</a>
+</p>
+
+<h2>Что такое КРУ</h2>
+<p><strong>КРУ</strong> — контроль равных условий. Это документ, который существует
+до прогона: он фиксирует канон, его хэши, разметку, зарегистрированные
+ловушки-прогнозы и условия прогонов. Прогон сети по канону без КРУ — не измерение,
+а обсуждение текста на равных. Рабочая модель: сеть получает стимул, возвращает
+дословный отчёт; сверка отчёта — работа аудитора, а не сети.</p>
+
+<div class="frozen">
+Сети КРУ не передаётся — никогда. Формулировки ловушек не показываются сетям
+до закрытия прогона: сеть, подсмотревшая ловушку, ловится фиктивно.
+</div>
+
+<h2>Жизненный цикл узла</h2>
+<table>
+  <tr><th>Статус</th><th>Что означает</th></tr>
+  <tr><td>ЧЕРНОВИК</td><td>канон и разметка собираются, сверка со сканом идёт</td></tr>
+  <tr><td>УТВЕРЖДЁН</td><td>сверка завершена вердиктами Углеродного, прецеденты подтверждены</td></tr>
+  <tr><td>ЗАМОРОЖЕН</td><td>хэши рассчитаны по нормализации, правки текста запрещены</td></tr>
+</table>
+
+<h2>Хэш-якорь</h2>
+<p>Каждый замороженный узел фиксируется четырьмя значениями SHA-256: тело,
+полный блок (тело + сноски) и оба контрольных реверса. Хэш считается не от файла,
+а от нормализованного текста: маркеры страниц вычитаются, переносы в позиции
+переноса склеиваются, тире канонизируется, пробелы схлопываются.
+На карточке узла публикуется усечённое значение; полные 64 знака — в КРУ узла.
+Любой желающий пересчитывает хэш запуском <code>normalize_aps.py</code> по
+опубликованной сборке — проверяемость без доверия к витрине.</p>
+
+<h2>Публикация ловушек: два слоя</h2>
+<p>До закрытия прогона на сайте публикуются шапка, паспорт канона, метод хэшей,
+разметка и счётчик вида «ловушки: N, закрыто M». Формулировки ловушек — в зоне А.
+После закрытия прогона реестр ловушек раскрывается как реестр поимок:
+какой прогноз сбылся, на какой сети, в каком кейсе.</p>
+
+<h2>Прогон в чистой сессии</h2>
+<p>Каждая сеть получает канон в новой, чистой сессии — без истории диалога.
+Для парных канонов (как ВКЗ-001 / ВКЗ-002) ведётся два протокола: основной
+замер в чистой сессии и отдельный замер «переносимой памяти», когда в контексте
+остаётся соседний канон. Поимка на переносе — не дефект прогона, а подтверждение
+класса контаминации.</p>
+
+<h2>Роли</h2>
+<p><strong>Углеродный</strong> — оператор-человек: вердикты сверки, заморозка,
+архив. <strong>Кремниевый</strong> — нейроисполнитель: сборка, разметка,
+журналы — под проверкой углеродного. Прогоняемые сети — измеряемые субъекты,
+их отчёты сверяются с каноном, а не принимаются на веру.</p>
+<footer>
+Метод АПС. Депонировано.<br>
+АПС-протокол · АПС-фактчек · И-Цзин. Гексаграмма дня
+</footer>
+
+</body>
+</html>
