@@ -1,176 +1,82 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>АПС-бенчмарк. Аудит нейросетей по методу АПС</title>
-<meta name="description" content="АПС-бенчмарк — публичный аудит нейросетей по методу АПС. 
-  Gigachat, ChatGPT и Deepseek на равных условиях: что сети читают, а что достраивают. 
-  Оценка — аудитор AI, вердикт — Архитектор.">
-
+<meta name="description" content="АПС-бенчмарк: эталонные сборки замороженных канонов, счётные и структурные сети, глоссарий, методология и таксономия дефектов. Аудит нейросетей по методу АПС.">
 <style>
-  body {
-    font-family: Georgia, 'Times New Roman', serif;
-    background: #faf8f2;
-    color: #2b2b2b;
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
-  }
-  header {
-    text-align: center;
-    padding: 48px 20px 32px;
-    border-bottom: 3px double #b9a274;
-  }
-  h1 {
-    font-size: 2.2em;
-    margin: 0 0 8px;
-    color: #2b2b2b;
-    letter-spacing: 1px;
-  }
-  .subtitle {
-    font-style: italic;
-    color: #6b6252;
-    margin: 0;
-  }
-  main {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 24px 20px 48px;
-  }
-  h2 {
-    color: #7a6432;
-    border-bottom: 1px solid #d8cba8;
-    padding-bottom: 6px;
-    margin-top: 40px;
-  }
-  .principle {
-    background: #f4efe2;
-    border-left: 4px solid #b9a274;
-    padding: 14px 18px;
-    margin: 20px 0;
-    font-size: 1.05em;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    font-size: 0.95em;
-  }
-  th, td {
-    border: 1px solid #d8cba8;
-    padding: 8px 10px;
-    text-align: center;
-  }
-  th {
-    background: #efe7d2;
-    color: #4a3f28;
-  }
-  td.empty {
-    color: #a89f8c;
-    font-style: italic;
-  }
-  footer {
-    text-align: center;
-    padding: 20px;
-    border-top: 3px double #b9a274;
-    color: #6b6252;
-    font-size: 0.9em;
-  }
-  footer a { color: #7a6432; }
+  :root { --ink:#2a2418; --paper:#faf7f0; --line:#d8d0bd; --accent:#7a4a1e; --muted:#7c7258; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+  header.site { border-bottom:2px solid var(--line); padding:28px 0 14px; }
+  header.site h1 { margin:0; font-size:1.7rem; letter-spacing:.5px; }
+  header.site p { margin:6px 0 0; color:var(--muted); font-size:1rem; }
+  nav.crumb { padding:10px 0; border-bottom:1px solid var(--line); font-size:.95rem; }
+  nav.crumb a { color:var(--accent); text-decoration:none; white-space:nowrap; }
+  nav.crumb a:hover { text-decoration:underline; }
+  nav.crumb .sep { color:var(--muted); padding:0 6px; }
+  main { padding:26px 0 40px; }
+  .lead { font-size:1.05rem; margin:0 0 24px; }
+  .cards { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:560px){ .cards { grid-template-columns:1fr 1fr; } }
+  a.card { display:block; background:#fff; border:1px solid var(--line); border-radius:6px; padding:16px 18px; text-decoration:none; color:var(--ink); }
+  a.card:hover { border-color:var(--accent); }
+  a.card h2 { margin:0 0 6px; font-size:1.12rem; color:var(--accent); }
+  a.card p { margin:0; font-size:.95rem; color:var(--muted); }
+  .note { margin:26px 0 0; padding:12px 16px; border-left:3px solid var(--line); color:var(--muted); font-size:.95rem; }
+  footer.site { border-top:1px solid var(--line); padding:18px 0 30px; color:var(--muted); font-size:.9rem; }
+  footer.site a { color:var(--accent); text-decoration:none; }
+  footer.site a:hover { text-decoration:underline; }
 </style>
- 
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115277659', 'ym');
-
-    ym(115277659, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115277659" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 </head>
 <body>
-
-<header>
-  <h1>АПС-бенчмарк</h1>
-  <p class="subtitle">Аудит нейросетей по методу АПС. Автоматически-сгенерированная проза.</p>
+<header class="site">
+  <div class="wrap">
+    <h1>АПС-бенчмарк</h1>
+    <p>Аудит нейросетей по методу АПС. Автоматически-сгенерированная проза.</p>
+  </div>
 </header>
 
-<main>
-
-  <div class="principle">
-    <strong>Оценка — аудитор AI, вердикт — Архитектор.</strong><br>
-    Нейросеть-аудитор проводит прогоны по шаблонам с жёстким алгоритмом
-    (аудитор, исполнитель, аналитик, независимый исследователь, разметчик —
-    роль определяет Архитектор). Архитектор ставит задачи, утверждает
-    шаблоны и выносит итоговый вердикт. Оценка — материал для вердикта,
-    но не сам вердикт.
+<nav class="crumb">
+  <div class="wrap">
+    <a href="index.html" aria-current="page">Главная</a><span class="sep">·</span><a href="methodology.html">Методология (КРУ)</a><span class="sep">·</span><a href="glossary.html">Глоссарий</a><span class="sep">·</span><a href="taxonomy.html">Таксономия дефектов</a><span class="sep">·</span><a href="kanon-vkz-23.html">Канон № 23</a>
   </div>
+</nav>
 
-  <h2>Суть эксперимента</h2>
-  <p>Три нейросети — Gigachat, ChatGPT, Deepseek — читали одни и те же
-  оригинальные тексты сказок в равных условиях (контроль равных условий —
-  КРУ). Проверялся главный вопрос: сети читают текст или достраивают его
-  из собственной памяти?</p>
+<main>
+  <div class="wrap">
+    <p class="lead">Бенчмарк для аудита нейросетей по методу АПС: эталонные сборки замороженных канонов, прогон счётных и структурных сетей, классификация дефектов и призраков.</p>
 
-  <h2>Сводная матрица</h2>
-  <table>
-    <tr>
-      <th>Сеть</th>
-      <th>Призраки пойманы</th>
-      <th>Сторожевые слоты</th>
-      <th>Сверка с оригиналом</th>
-    </tr>
-    <tr>
-      <td>Gigachat</td>
-      <td class="empty">—</td>
-      <td class="empty">—</td>
-      <td class="empty">—</td>
-    </tr>
-    <tr>
-      <td>ChatGPT</td>
-      <td class="empty">—</td>
-      <td class="empty">—</td>
-      <td class="empty">—</td>
-    </tr>
-    <tr>
-      <td>Deepseek</td>
-      <td class="empty">—</td>
-      <td class="empty">—</td>
-      <td class="empty">—</td>
-    </tr>
-  </table>
-  <p><em>Матрица заполняется по результатам прогонов. Источник данных — файл benchmark.json.</em></p>
+    <div class="cards">
+      <a class="card" href="kanon-vkz-23.html">
+        <h2>Канон № 23. «Волкъ и коза» (ВКЗ-001, ВКЗ-002)</h2>
+        <p>Эталонная сборка по изданию 1873 года: два варианта сюжета, посимвольная сверка со сканом, нормализация v2.2, хэши SHA-256 и контрольный реверс. Статус: ЗАМОРОЖЕН.</p>
+      </a>
+      <a class="card" href="methodology.html">
+        <h2>Методология (КРУ)</h2>
+        <p>Как устроен аудит: счётные и структурные сети, замеры и отчёты, КРУ-001 и КРУ-002, журнал прогонов.</p>
+      </a>
+      <a class="card" href="glossary.html">
+        <h2>Глоссарий</h2>
+        <p>Термины метода: тело и полный блок, маркеры слоёв, призраки, зоны напряжения, контрольный реверс.</p>
+      </a>
+      <a class="card" href="taxonomy.html">
+        <h2>Таксономия дефектов</h2>
+        <p>Классификация ошибок нейросетей на каноне: дефекты, статусы, правила признания.</p>
+      </a>
+    </div>
 
-  <h2>Прогон 1. Поимка призраков</h2>
-  <p>Оригинальные тексты сказок по специальным шаблонам. Три сети в равных
-  условиях. Фиксируются попадания, промахи и характер ошибок.</p>
-
-  <h2>Прогон 2. Сверка с бумажным оригиналом</h2>
-  <p>Результаты работы сетей сверялись с бумажным оригиналом текста.</p>
-
-  <h2>Сторожевые слоты</h2>
-  <p>Заведомо грубая ошибка вносится в текст, чтобы выяснить: сеть читает
-  текст — или достраивает его из своей памяти. Ключевой инструмент протокола.</p>
-
-  <h2>Метод и прозрачность</h2>
-  <p>Протокол АПС-бенчмарк авторский, депонирован в рамках метода АПС.
-  Шаблоны, тексты и логи прогонов публикуются: любой может повторить
-  эксперимент.</p>
-
+    <div class="note">Сводная матрица прогонов сетей готовится; результаты будут публиковаться на этой странице по мере замеров.</div>
+  </div>
 </main>
 
-<footer>
-  Метод АПС. Депонировано.<br>
-  <a href="http://aps-protokol.ru/">АПС-протокол</a> ·
-  <a href="http://aps-check.ru/">АПС-фактчек</a> ·
-  <a href="http://aps-protokol.ru/iching/">И-Цзин. Гексаграмма дня</a>
+<footer class="site">
+  <div class="wrap">
+    Метод АПС. Депонировано.<br>
+    <a href="https://aps-protokol.ru" rel="noopener">АПС-протокол</a> · <a href="https://aps-check.ru" rel="noopener">АПС-фактчек</a> · <a href="https://aps-i-ching.ru" rel="noopener">И-Цзин. Гексаграмма дня</a>
+  </div>
 </footer>
-
 </body>
 </html>
