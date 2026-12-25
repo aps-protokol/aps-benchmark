@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейс АПС-2026-001-РС — aps-benchmark.ru</title>
+<style>
+:root { --ink:#2a2418; --paper:#faf7f0; --line:#d8d0bd; --accent:#7a4a1e; --muted:#7c7258; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+.wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+header.site { border-bottom:2px solid var(--line); padding:28px 0 14px; }
+header.site h1 { margin:0; font-size:1.7rem; letter-spacing:.5px; }
+header.site p { margin:6px 0 0; color:var(--muted); font-size:1rem; }
+nav.crumb { padding:10px 0; border-bottom:1px solid var(--line); font-size:.95rem; }
+nav.crumb a { color:var(--accent); text-decoration:none; white-space:nowrap; }
+nav.crumb a:hover { text-decoration:underline; }
+nav.crumb .sep { color:var(--muted); padding:0 6px; }
+main { padding:26px 0 40px; }
+.lead { font-size:1.05rem; margin:0 0 24px; }
+.note { margin:26px 0 0; padding:12px 16px; border-left:3px solid var(--line); color:var(--muted); font-size:.95rem; }
+footer.site { border-top:1px solid var(--line); padding:18px 0 30px; color:var(--muted); font-size:.9rem; }
+footer.site a { color:var(--accent); text-decoration:none; }
+footer.site a:hover { text-decoration:underline; }
+article h2 { font-size:1.2rem; color:var(--accent); margin:34px 0 10px; }
+article p { margin:0 0 14px; }
+article ol, article ul { margin:0 0 14px; padding-left:22px; }
+article li { margin-bottom:8px; }
+.meta { color:var(--muted); font-size:.95rem; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:24px; }
+.meta strong { color:var(--ink); font-weight:normal; }
+.signature { color:var(--muted); font-style:italic; margin-top:28px; }
+.corpus { background:#fff; border:1px solid var(--line); border-radius:6px; padding:16px 18px; margin:0 0 18px; }
+.corpus p { margin:0 0 10px; }
+.corpus p:last-child { margin:0; }
+.corpus b { color:var(--accent); }
+.small { font-size:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1>aps-benchmark.ru</h1>
+    <p>АПС — Архитектура Психических Состояний. Метод Александра Нестеренко.</p>
+  </div>
+</header>
+<nav class="crumb">
+  <div class="wrap">
+    <a href="index.html">Главная</a><span class="sep">/</span><a href="index.html">Кейсы</a><span class="sep">/</span>Кейс АПС-2026-001-РС
+  </div>
+</nav>
+<main>
+<div class="wrap">
+<article>
+<h1 style="font-size:1.5rem; margin:0 0 8px;">Кейс АПС-2026-001-РС: первый закрытый прогон метода АПС</h1>
+<p class="meta">Кейс закрыт 25.12.2026 · Архитектор метода — <strong>Александр Нестеренко</strong> · aps-benchmark.ru</p>
+
+<p class="lead">Первый полный прогон метода АПС: эталонный корпус фиксированной точности прогонялся через нейросети, а расхождение их выходов с эталоном разбиралось как диагностика аппарата — что именно и как искажает нейросеть, предъявляя текст.</p>
+
+<h2>Эталонный корпус</h2>
+<div class="corpus">
+<p>Две редакции одной народной сказки «Волк и коза» из сборника А.&nbsp;Н.&nbsp;Афанасьева «Народные русские сказки» (2-е изд., вновь пересм. — М.: изд. К.&nbsp;Солдатенкова, 1873, с.&nbsp;81–86):</p>
+<p><b>Вариант «а»</b> — «Сказ о козе и волке», запись Саратовской губернии (записана А.&nbsp;Гуськовым).</p>
+<p><b>Вариант «b»</b> — история о брёхатой козе, записана в Тамбовской губернии.</p>
+</div>
+<p>Опора корпуса — скан издания 1873 года из НЭБ (код документа 000199_000009_015027992, rusneb.ru/catalog/000199_000009_015027992), держатель — областная универсальная библиотека им. А.&nbsp;Т.&nbsp;Твардовского. Сверка чтений — верификация Архитектора при увеличении 300%. Корпус закрыт якорями: папка 02 с манифестом, семь кадров скана НЭБ и зум узла «отлышки».</p>
+
+<h2>Ключевое решение подготовки корпуса</h2>
+<p>Семь изданиевых узлов оставлены в эталоне как есть — с дореформенной орфографией и сбоями оригинала: «сматаною», «тычекь», «отлышки», «говорить», «туть-же», «довольно таки», «неужли таки». Это ловушки метода: сеть, «исправляющая» текст без спросу, тем самым выдаёт не текст, а собственную достройку — и попадает в галерею призраков.</p>
+
+<h2>Что показал прогон</h2>
+<p>В кейсе отработаны прогоны Deepseek (два прохода по варианту «а»), GigaChat (два прогона) и контрольный проход ChatGPT, подтвердивший разметку ловушек. По 16 узлам вынесены вердикты; зафиксировано <b>12 призраков аппарата</b> — устойчивых фантомных чтений, которых в эталоне нет.</p>
+<p>Три класса сбоев, обнаруженных в кейсе:</p>
+<ol>
+<li><b>Достройка несуществующей опоры</b> — аппарат приписывает источнику то, чего в нём нет (в контрольном прогоне — фантомная атрибуция «скана РГО»).</li>
+<li><b>Ложная вариация</b> — сеть заявляет расхождение с внешним текстом, которое не проверялась и не существует.</li>
+<li><b>Искажение константы</b> — расхождение с зафиксированной формулировкой при пересказе.</li>
+</ol>
+<p>Все 12 фантомов трассированы к единому стимулу варианта «b» — это позволило построить категорию «призрак аппарата» не как список ошибок, а как воспроизводимый профиль искажений конкретной сети.</p>
+
+<h2>Методическая ценность</h2>
+<p>Кейс отработал полный цикл метода: от регламента промптов (v1.0) и маршрутов работы с пятью типами текстов до закрытия корпуса якорями, паспортов канонов (выпуск 3, с контрольными хэшами), галереи призраков и CHANGELOG с протоколом исправлений — включая честную фиксацию собственных сбоев аппарата.</p>
+<p><b>Побочный результат кейса</b>, не запланированный при старте: аппарат, ведущий протокол, сам попался на призраке-атрибуции и сам был пойман по правилам метода. Это первое наблюдение, где инструмент аудита стал объектом аудита.</p>
+
+<h2>Что дальше</h2>
+<p>Кейс АПС-2026-002 стартует на выпусках 3 паспортов с семью живыми изданиевыми узлами. Впервые сети предъявляется корпус, где «ошибки» являются намеренными, верифицированными и документированными — и попадание в них перестаёт быть вопросом случайности.</p>
+
+<p class="signature">Архитектор метода — Александр Нестеренко.</p>
+</article>
+<p class="note">Выжимка кейса. Полный корпус документов кейса (карта комплекта, паспорта, реестр корпусов, манифест папки 02_якоря, галерея призраков, CHANGELOG) хранится в архиве кейса.</p>
+</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>АПС — Архитектура Психических Состояний · метод Александра Нестеренко · <a href="index.html">aps-benchmark.ru</a></p>
+  </div>
+</footer>
+</body>
+</html>
